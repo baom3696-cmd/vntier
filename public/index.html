@@ -1,4 +1,3 @@
-<!-- VNTIER -->
 
 <!DOCTYPE html>
 <html lang="vi">
@@ -9,101 +8,240 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header class="header">
-    <a class="logo" href="/">VN<span>TIER</span></a>
-    <nav>
-      <a href="#rankings">Xếp hạng</a>
-      <a href="#tiers">Tier List</a>
-      <a href="#about">Giới thiệu</a>
-    </nav>
-    <button id="loginOpen">ADMIN LOGIN</button>
-  </header>
 
-  <main>
-    <section class="hero">
-      <p>VIETNAM MINECRAFT PVP COMMUNITY</p>
-      <h1>VNTIER<span>.</span></h1>
-      <h2>HỆ THỐNG XẾP HẠNG PVP MINECRAFT</h2>
-      <p>Vietnamese Minecraft PvP Tier Ranking</p>
-      <a href="#rankings">XEM BẢNG XẾP HẠNG ↓</a>
-    </section>
+<header class="header">
+  <a class="logo" href="#home">
+    <span class="crown">♛</span> VN<span>TIER</span>
+  </a>
 
-    <section id="rankings" class="section">
-      <h2>BẢNG XẾP HẠNG</h2>
-      <input id="search" placeholder="Tìm kiếm người chơi...">
-      <select id="mode">
-        <option>Sword</option>
-        <option>Axe</option>
-        <option>Crystal</option>
-        <option>UHC</option>
-        <option>SMP</option>
-        <option>Pot</option>
-      </select>
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>PLAYER</th>
-            <th>TIER</th>
-            <th>DISCORD</th>
-          </tr>
-        </thead>
-        <tbody id="rows">
-          <tr><td colspan="4">Đang tải...</td></tr>
-        </tbody>
-      </table>
-    </section>
+  <nav>
+    <a class="active" href="#home">⌂ Trang chủ</a>
+    <a href="#rankings">🏆 Bảng xếp hạng</a>
+    <a href="#about">ⓘ Giới thiệu</a>
+    <a href="#community">Discord</a>
+  </nav>
 
-    <section id="tiers" class="section">
-      <h2>HỆ THỐNG TIER</h2>
-      <div class="tier-box">
-        <p class="lt">LT5 · LT4 · LT3 · LT2 · LT1</p>
-        <p class="mt">MT5 · MT4 · MT3 · MT2 · MT1</p>
-        <p class="ht">HT5 · HT4 · HT3 · HT2 · HT1</p>
+  <button id="loginOpen" class="login-btn">♟ Đăng nhập</button>
+</header>
+
+<main id="home">
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-label">VIETNAM PVP COMMUNITY</div>
+
+      <h1><span>VN</span>TIER</h1>
+
+      <h2>THE BEST OF MINECRAFT PVP</h2>
+
+      <p>
+        Khám phá bảng xếp hạng, tìm kiếm những người chơi xuất sắc
+        và chứng minh kỹ năng của bạn!
+      </p>
+
+      <a class="hero-btn" href="#rankings">
+        ▥ Xem bảng xếp hạng →
+      </a>
+    </div>
+
+    <div class="hero-art">
+      <div class="moon"></div>
+      <div class="castle">♜</div>
+      <div class="floating-island">
+        <div class="island-grass"></div>
+        <div class="island-rock"></div>
       </div>
-    </section>
+      <div class="hero-logo">
+        <span class="hero-crown">♛</span>
+        <strong><span>VN</span>TIER</strong>
+      </div>
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+    </div>
+  </section>
 
-    <section id="about" class="section">
-      <h2>ABOUT VNTIER</h2>
-      <p>Nền tảng đánh giá và xếp hạng kỹ năng PvP Minecraft tại Việt Nam.</p>
-    </section>
-  </main>
+  <section class="stats">
+    <div class="stat-card">
+      <span class="stat-icon">🏆</span>
+      <div><strong>15</strong><small>TIERS</small></div>
+    </div>
 
-  <footer>© 2026 VNTIER — ALL RIGHTS RESERVED</footer>
+    <div class="stat-card">
+      <span class="stat-icon">⚔️</span>
+      <div><strong>6</strong><small>MODES</small></div>
+    </div>
 
-  <div id="modal" class="modal hidden">
-    <div class="dialog">
-      <button id="close">×</button>
-      <h2>ADMIN LOGIN</h2>
-      <form id="loginForm">
-        <input id="password" type="password" placeholder="Admin Password" required>
-        <button type="submit">ĐĂNG NHẬP</button>
-      </form>
-      <p id="loginMsg"></p>
+    <div class="stat-card">
+      <span class="stat-icon">👥</span>
+      <div><strong>VN</strong><small>COMMUNITY</small></div>
+    </div>
+  </section>
 
-      <div id="adminPanel" class="hidden">
-        <h3>THÊM NGƯỜI CHƠI</h3>
-        <form id="addForm">
-          <input id="playerName" placeholder="Tên người chơi" required>
-          <input id="discord" placeholder="Discord">
-          <select id="playerTier">
-            <option>LT5</option><option>LT4</option>
-            <option>LT3</option><option>LT2</option>
-            <option>LT1</option><option>MT5</option>
-            <option>MT4</option><option>MT3</option>
-            <option>MT2</option><option>MT1</option>
-            <option>HT5</option><option>HT4</option>
-            <option>HT3</option><option>HT2</option>
-            <option>HT1</option>
+  <section id="rankings" class="ranking-section">
+
+    <div class="section-title">
+      <span></span>
+      <h2>✨ PVP RANKING</h2>
+      <span></span>
+    </div>
+
+    <div class="mode-list">
+      <div class="mode-item">⚔️ Sword</div>
+      <div class="mode-item">🪓 Axe</div>
+      <div class="mode-item">💎 Crystal</div>
+      <div class="mode-item">🍎 UHC</div>
+      <div class="mode-item">🟩 SMP</div>
+      <div class="mode-item">🧪 Pot</div>
+    </div>
+
+    <div class="ranking-layout">
+
+      <div class="leaderboard">
+        <div class="leaderboard-heading">
+          <span>👑</span> TOP PLAYER
+        </div>
+
+        <div class="filter-bar">
+          <input id="search" type="text"
+            placeholder="Tìm kiếm người chơi...">
+
+          <select id="mode">
+            <option>Sword</option>
+            <option>Axe</option>
+            <option>Crystal</option>
+            <option>UHC</option>
+            <option>SMP</option>
+            <option>Pot</option>
           </select>
-          <button type="submit">THÊM</button>
-        </form>
-        <button id="logout">ĐĂNG XUẤT</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>PLAYER</th>
+                <th>TIER</th>
+                <th>DISCORD</th>
+              </tr>
+            </thead>
+            <tbody id="rows">
+              <tr><td colspan="4">Đang tải...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="community" id="community">
+        <h3>📢 VNTIER</h3>
+        <p>
+          Cùng nhau xây dựng cộng đồng Minecraft Việt Nam
+          ngày càng mạnh mẽ và phát triển hơn!
+        </p>
+        <hr>
+        <p>Tham gia Discord để cập nhật thông tin mới nhất!</p>
+        <a href="#about" class="discord-btn">
+          Discord Community →
+        </a>
+      </aside>
+
+    </div>
+  </section>
+
+  <section id="tiers" class="tiers-section">
+    <div class="section-title">
+      <span></span>
+      <h2>🏆 TIER SYSTEM</h2>
+      <span></span>
+    </div>
+
+    <div class="tier-grid">
+      <div class="tier-card lt">
+        <h3>LOW TIER</h3>
+        <p>LT5 · LT4 · LT3 · LT2 · LT1</p>
+      </div>
+
+      <div class="tier-card mt">
+        <h3>MID TIER</h3>
+        <p>MT5 · MT4 · MT3 · MT2 · MT1</p>
+      </div>
+
+      <div class="tier-card ht">
+        <h3>HIGH TIER</h3>
+        <p>HT5 · HT4 · HT3 · HT2 · HT1</p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <script src="/app.js"></script>
+  <section id="about" class="about-section">
+    <h2>ABOUT VNTIER</h2>
+    <p>
+      VNTIER là nền tảng xếp hạng kỹ năng PvP Minecraft
+      dành cho cộng đồng game thủ Việt Nam.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <span>VNTIER © 2026</span>
+  <span>MINECRAFT PVP RANKING</span>
+</footer>
+
+<!-- ADMIN LOGIN -->
+<div id="modal" class="modal hidden">
+  <div class="dialog">
+    <button id="close" class="close-btn">×</button>
+
+    <h2>ADMIN LOGIN</h2>
+    <p class="admin-subtitle">Đăng nhập để quản lý VNTIER</p>
+
+    <form id="loginForm">
+      <input id="password" type="password"
+        placeholder="Admin Password" required>
+      <button type="submit">ĐĂNG NHẬP</button>
+    </form>
+
+    <p id="loginMsg"></p>
+
+    <div id="adminPanel" class="hidden">
+      <h3>THÊM NGƯỜI CHƠI</h3>
+
+      <form id="addForm">
+        <input id="playerName"
+          placeholder="Tên người chơi" required>
+
+        <input id="discord"
+          placeholder="Discord">
+
+        <select id="playerTier">
+          <option>LT5</option>
+          <option>LT4</option>
+          <option>LT3</option>
+          <option>LT2</option>
+          <option>LT1</option>
+          <option>MT5</option>
+          <option>MT4</option>
+          <option>MT3</option>
+          <option>MT2</option>
+          <option>MT1</option>
+          <option>HT5</option>
+          <option>HT4</option>
+          <option>HT3</option>
+          <option>HT2</option>
+          <option>HT1</option>
+        </select>
+
+        <button type="submit">THÊM NGƯỜI CHƠI</button>
+      </form>
+
+      <button id="logout" class="logout-btn">
+        ĐĂNG XUẤT
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
 </body>
-              </html>
-              
+</html>
