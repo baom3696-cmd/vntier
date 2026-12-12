@@ -1,0 +1,109 @@
+[
+ {
+  "n": "NamKing",
+  "d": "namking",
+  "t": {
+   "sword": "HT1",
+   "crystal": "HT2",
+   "mace": "HT3",
+   "axe": "MT1"
+  }
+ },
+ {
+  "n": "HaiLua",
+  "d": "hailua#01",
+  "t": {
+   "crystal": "HT1",
+   "potnether": "HT2",
+   "potdiamond": "HT3",
+   "uhc": "MT2"
+  }
+ },
+ {
+  "n": "MinhVoid",
+  "d": "minhvoid",
+  "t": {
+   "axe": "HT1",
+   "sword": "HT3",
+   "smp": "MT1"
+  }
+ },
+ {
+  "n": "BaoPvP",
+  "d": "baopvp",
+  "t": {
+   "potdiamond": "HT1",
+   "potnether": "HT1",
+   "sword": "MT3"
+  }
+ },
+ {
+  "n": "KhoaMace",
+  "d": "khoamace",
+  "t": {
+   "mace": "HT1",
+   "sword": "HT4",
+   "axe": "MT2"
+  }
+ },
+ {
+  "n": "TuanUHC",
+  "d": "tuanuhc",
+  "t": {
+   "uhc": "HT1",
+   "smp": "HT2",
+   "sword": "MT4"
+  }
+ },
+ {
+  "n": "LinhSMP",
+  "d": "linhsmp",
+  "t": {
+   "smp": "HT1",
+   "uhc": "MT1",
+   "crystal": "MT3"
+  }
+ },
+ {
+  "n": "DatNether",
+  "d": "datnether",
+  "t": {
+   "potnether": "HT3",
+   "potdiamond": "MT2",
+   "sword": "LT1"
+  }
+ },
+ {
+  "n": "PhucAxe",
+  "d": "phucaxe",
+  "t": {
+   "axe": "HT2",
+   "mace": "MT3"
+  }
+ },
+ {
+  "n": "SonCrystal",
+  "d": "soncrystal",
+  "t": {
+   "crystal": "MT1",
+   "sword": "MT5"
+  }
+ },
+ {
+  "n": "VietBlade",
+  "d": "vietblade",
+  "t": {
+   "sword": "MT2",
+   "axe": "LT2"
+  }
+ },
+ {
+  "n": "AnhTho",
+  "d": "anhtho",
+  "t": {
+   "potdiamond": "MT4",
+   "uhc": "LT3",
+   "smp": "LT1"
+  }
+ }
+]
