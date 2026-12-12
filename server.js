@@ -8,7 +8,6 @@ const { Pool } = require("pg");
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "doi-mat-khau-nay";
-const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, "data.json");
 const DATABASE_URL = process.env.DATABASE_URL;
 
 if (!DATABASE_URL) {
@@ -54,6 +53,7 @@ function authed(req) {
   return tokens.has(token);
 }
 
+// Khởi tạo database - KHÔNG nhập dữ liệu từ data.json
 async function initDatabase() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS players (
@@ -64,33 +64,6 @@ async function initDatabase() {
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
-
-  // Nhập dữ liệu cũ từ data.json nếu player đó chưa có trong Neon.
-  if (fs.existsSync(DATA_FILE)) {
-    let oldPlayers = [];
-    try {
-      oldPlayers = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-    } catch (err) {
-      console.error("Không đọc được data.json:", err.message);
-    }
-
-    if (Array.isArray(oldPlayers)) {
-      for (const player of oldPlayers) {
-        const name = String(player?.n || "").trim().slice(0, 32);
-        if (!name) continue;
-        const discord = String(player?.d || "").slice(0, 40);
-        const tiers = player?.t && typeof player.t === "object" && !Array.isArray(player.t)
-          ? player.t : {};
-        await pool.query(
-          `INSERT INTO players (name_key, name, discord, tiers)
-           VALUES (LOWER($1), $1, $2, $3::jsonb)
-           ON CONFLICT (name_key) DO NOTHING`,
-          [name, discord, JSON.stringify(tiers)]
-        );
-      }
-      console.log(`Đã kiểm tra/chuyển ${oldPlayers.length} player từ data.json (nếu chưa có trong Neon).`);
-    }
-  }
 
   console.log("Đã kết nối PostgreSQL và khởi tạo bảng players.");
 }
@@ -113,11 +86,13 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/api/login" && req.method === "POST") {
       const ip = req.socket.remoteAddress || "unknown";
       const fail = fails.get(ip) || { n: 0, t: 0 };
+
       if (fail.n >= 5 && Date.now() - fail.t < 600000) {
         return send(res, 429, { error: "Sai quá nhiều lần, thử lại sau 10 phút" });
       }
 
       const { password } = await body(req);
+
       if (password !== ADMIN_PASSWORD) {
         fails.set(ip, { n: fail.n + 1, t: Date.now() });
         return send(res, 401, { error: "Sai mật khẩu" });
@@ -126,6 +101,7 @@ const server = http.createServer(async (req, res) => {
       fails.delete(ip);
       const token = crypto.randomBytes(24).toString("hex");
       tokens.add(token);
+
       return send(res, 200, { token });
     }
 
@@ -134,11 +110,13 @@ const server = http.createServer(async (req, res) => {
 
       const { n, d, mode, tier } = await body(req);
       const name = String(n || "").trim().slice(0, 32);
+
       if (!name || !MODES.includes(mode) || !TIERS.includes(tier)) {
         return send(res, 400, { error: "Dữ liệu không hợp lệ" });
       }
 
       const discord = String(d || "").slice(0, 40);
+
       await pool.query(
         `INSERT INTO players (name_key, name, discord, tiers)
          VALUES (LOWER($1), $1, $2, jsonb_build_object($3::text, $4::text))
@@ -155,11 +133,16 @@ const server = http.createServer(async (req, res) => {
 
     if (url.pathname === "/api/players" && req.method === "DELETE") {
       if (!authed(req)) return send(res, 401, { error: "Cần đăng nhập" });
+
       const name = (url.searchParams.get("n") || "").trim().toLowerCase();
+
       if (!name) return send(res, 400, { error: "Thiếu tên player" });
 
-      // Chỉ xóa khi admin chủ động gọi API DELETE.
-      await pool.query("DELETE FROM players WHERE name_key = $1", [name]);
+      await pool.query(
+        "DELETE FROM players WHERE name_key = $1",
+        [name]
+      );
+
       return send(res, 200, { ok: true });
     }
 
@@ -172,6 +155,7 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(403);
       return res.end("Forbidden");
     }
+
     if (!fs.existsSync(full) || fs.statSync(full).isDirectory()) {
       res.writeHead(404);
       return res.end("Not found");
@@ -189,10 +173,16 @@ const server = http.createServer(async (req, res) => {
       ".js": "text/javascript; charset=utf-8",
       ".json": "application/json; charset=utf-8"
     };
-    res.writeHead(200, { "Content-Type": types[path.extname(full).toLowerCase()] || "application/octet-stream" });
+
+    res.writeHead(200, {
+      "Content-Type": types[path.extname(full).toLowerCase()] || "application/octet-stream"
+    });
+
     fs.createReadStream(full).pipe(res);
+
   } catch (err) {
     console.error("Lỗi xử lý request:", err);
+
     if (!res.headersSent) send(res, 500, { error: "Lỗi máy chủ" });
     else res.end();
   }
@@ -210,3 +200,4 @@ process.on("SIGTERM", async () => {
   await pool.end();
   process.exit(0);
 });
+        
