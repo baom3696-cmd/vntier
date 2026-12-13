@@ -33,8 +33,7 @@ function render(){
 }
 function podium(){
   const old=tab;tab="all";const t=rows().slice(0,3);tab=old;
-  const o=[1,0,2].filter(i=>t[i]);
-  $("pod").innerHTML=o.map(i=>`<div class="${i===0?"p1":""}"><div class="m">${["🥇","🥈","🥉"][i]}</div><div class="n">${esc(t[i].p.n)}</div><div class="s">${t[i].s} điểm</div></div>`).join("");
+  $("pod").innerHTML=t.length?`<div class="lb">Top 3 tổng điểm</div>`+t.map((x,i)=>`<div class="c${i===0?" p1":""}"><div class="m">#${i+1}</div><div class="n">${esc(x.p.n)}</div><div class="s">${x.s} điểm</div></div>`).join(""):"";
 }
 function init(){
   $("tabs").innerHTML=[["all","Tổng"],...MODES].map(([k,v])=>`<button role="tab" data-k="${k}">${icon(k)}${v}</button>`).join("");
@@ -44,7 +43,6 @@ function init(){
   $("ft").innerHTML=Object.keys(PTS).map(t=>`<option>${t}</option>`).join("");
   const g=(n,c)=>`<div><h3>${n}</h3><div class="pp">${c.map(x=>tag(x)+`<small class="dc">${PTS[x]}</small>`).join("")}</div></div>`;
   $("sys").innerHTML=g("High Tier",["HT5","HT4","HT3","HT2","HT1"])+g("Mid Tier",["MT5","MT4","MT3","MT2","MT1"])+g("Low Tier",["LT5","LT4","LT3","LT2","LT1"]);
-  $("bl").innerHTML=Array.from({length:28},(_,i)=>`<i style="height:${30+Math.abs(Math.sin(i*1.7))*100}px"></i>`).join("");
   $("adm").onclick=()=>{setAuth(TK);$("dg").showModal()};
   $("fc").onclick=$("fc0").onclick=()=>$("dg").close();
   $("li").onclick=async()=>{try{const r=await api("/api/login",{method:"POST",body:JSON.stringify({password:$("pw").value})});$("pw").value="";$("le").textContent="";setAuth(r.token)}catch(e){$("le").textContent=e.message}};
